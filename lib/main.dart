@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -56,12 +57,13 @@ class PBBMobileApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'PBB Mobile',
+      title: kIsWeb ? 'Portal Admin PBB-P2 Bener Meriah' : 'PBB Mobile',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       initialRoute: '/',
       routes: {
-        '/': (context) => const LoginScreen(),
+        '/': (context) =>
+            kIsWeb ? const AdminLoginScreen() : const LoginScreen(),
         '/admin': (context) => const AdminLoginScreen(),
         '/admin-login': (context) => const AdminLoginScreen(),
         '/login': (context) => const LoginScreen(),

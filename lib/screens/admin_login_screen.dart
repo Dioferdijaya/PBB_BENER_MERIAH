@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -850,31 +851,33 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
   Widget _buildFooterLinks() {
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Bukan petugas? ',
-              style: GoogleFonts.inter(
-                fontSize: 12.5,
-                color: _AdminLoginPalette.textMuted,
-              ),
-            ),
-            GestureDetector(
-              onTap: () => Navigator.pushReplacementNamed(context, '/login'),
-              child: Text(
-                'Masuk sebagai Wajib Pajak',
+        if (!kIsWeb) ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Bukan petugas? ',
                 style: GoogleFonts.inter(
                   fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: _AdminLoginPalette.oxfordNavy,
-                  decoration: TextDecoration.underline,
+                  color: _AdminLoginPalette.textMuted,
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
+              GestureDetector(
+                onTap: () => Navigator.pushReplacementNamed(context, '/login'),
+                child: Text(
+                  'Masuk sebagai Wajib Pajak',
+                  style: GoogleFonts.inter(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: _AdminLoginPalette.oxfordNavy,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
         Text(
           '© 2026 BPKPAD Kabupaten Bener Meriah • Versi 1.0.0',
           textAlign: TextAlign.center,

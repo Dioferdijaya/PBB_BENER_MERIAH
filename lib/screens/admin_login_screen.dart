@@ -851,33 +851,46 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
   Widget _buildFooterLinks() {
     return Column(
       children: [
-        if (!kIsWeb) ...[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Bukan petugas? ',
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Bukan petugas? ',
+              style: GoogleFonts.inter(
+                fontSize: 12.5,
+                color: _AdminLoginPalette.textMuted,
+              ),
+            ),
+            GestureDetector(
+              onTap: () => Navigator.pushReplacementNamed(context, '/login'),
+              child: Text(
+                'Masuk sebagai Wajib Pajak',
                 style: GoogleFonts.inter(
                   fontSize: 12.5,
-                  color: _AdminLoginPalette.textMuted,
+                  fontWeight: FontWeight.w700,
+                  color: _AdminLoginPalette.oxfordNavy,
+                  decoration: TextDecoration.underline,
                 ),
               ),
-              GestureDetector(
-                onTap: () => Navigator.pushReplacementNamed(context, '/login'),
-                child: Text(
-                  'Masuk sebagai Wajib Pajak',
-                  style: GoogleFonts.inter(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: _AdminLoginPalette.oxfordNavy,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
+            ),
+          ],
+        ),
+        if (kIsWeb) ...[
+          const SizedBox(height: 8),
+          GestureDetector(
+            onTap: () => Navigator.pushReplacementNamed(context, '/'),
+            child: Text(
+              'Kembali ke Halaman Utama',
+              style: GoogleFonts.inter(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: _AdminLoginPalette.textMuted,
+                decoration: TextDecoration.underline,
               ),
-            ],
+            ),
           ),
-          const SizedBox(height: 12),
         ],
+        const SizedBox(height: 12),
         Text(
           '© 2026 BPKPAD Kabupaten Bener Meriah • Versi 1.0.0',
           textAlign: TextAlign.center,

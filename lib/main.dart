@@ -6,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:pbb_mobile/theme/app_theme.dart';
 import 'package:pbb_mobile/screens/login_screen.dart';
 import 'package:pbb_mobile/screens/admin_login_screen.dart';
+import 'package:pbb_mobile/screens/web_landing_screen.dart';
 import 'package:pbb_mobile/screens/daftar_screen.dart';
 import 'package:pbb_mobile/screens/dashboard_screen.dart';
 import 'package:pbb_mobile/screens/bantuan_layanan_screen.dart';
@@ -57,13 +58,13 @@ class PBBMobileApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: kIsWeb ? 'Portal Admin PBB-P2 Bener Meriah' : 'PBB Mobile',
+      title: kIsWeb ? 'PBB-P2 BPKPAD Kabupaten Bener Meriah' : 'PBB Mobile',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       initialRoute: '/',
       routes: {
         '/': (context) =>
-            kIsWeb ? const AdminLoginScreen() : const LoginScreen(),
+            kIsWeb ? const WebLandingScreen() : const LoginScreen(),
         '/admin': (context) => const AdminLoginScreen(),
         '/admin-login': (context) => const AdminLoginScreen(),
         '/login': (context) => const LoginScreen(),
